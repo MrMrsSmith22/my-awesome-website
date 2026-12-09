@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join the Waitlist: Lift the Rope in 7 Days | Suman Smith</title>
-<meta name="description" content="Be first to hear when Lift the Rope in 7 Days and the Lift the Velvet Rope Program open. From Suman Smith.">
+<title>Lift the Rope in 7 Days | Suman Smith</title>
+<meta name="description" content="Lift the Rope in 7 Days ($47) and the Lift the Velvet Rope Program ($297), from Suman Smith.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -78,42 +78,29 @@
   <a class="back" href="/">Back to the site</a>
 </div></div>
 <main>
-  <p class="eyebrow">COMING SOON · WAITLIST</p>
+  <p class="eyebrow">AVAILABLE NOW</p>
   <h1>Practise lifting the rope, <span class="hl">one real moment a day.</span></h1>
-  <p class="lead">Lift the Rope in 7 Days and the full Lift the Velvet Rope Program are on their way. Join the waitlist and you'll hear first when they open. No spam, and you can leave any time.</p>
-  <div class="card">
-    <h3>While you wait, start today</h3>
-    <p style="margin:0">Your free one-page worksheet walks you through the three steps the next time your stomach drops or your mind says "not my type." <a href="/worksheet.pdf">Download the worksheet</a></p>
+  <p class="lead">Understanding your patterns isn't the same as catching them. These courses help you catch them in the moment: the unanswered text, the "boring" kind person, the shoes, the urge to chase.</p>
+  <div class="next">
+    <div class="card">
+      <p class="label">$47</p>
+      <h3>Lift the Rope in 7 Days</h3>
+      <p style="margin:0">About 15 short lessons over seven days, at your own pace, plus a workbook. One real moment a day.</p>
+      <a class="btn" href="/7days">Start the 7 days</a>
+    </div>
+    <div class="card" id="program">
+      <p class="label">$297</p>
+      <h3>The Lift the Velvet Rope Program</h3>
+      <p style="margin:0">The complete self-paced program in three parts: Check the List, Feel What's Real, Lift the Rope. Includes Lift the Rope in 7 Days.</p>
+      <a class="btn dark" href="/program">Get the Program</a>
+    </div>
+    <div class="card">
+      <h3>Not ready yet? Start free</h3>
+      <p style="margin:0">Your free one-page worksheet walks you through the three steps the next time your stomach drops or your mind says "not my type." <a href="/worksheet.pdf">Download the worksheet</a></p>
+    </div>
   </div>
-  <form id="wl" novalidate>
-    <label>First name <input type="text" id="wl-name" autocomplete="given-name"></label>
-    <label>Email <input type="email" id="wl-email" autocomplete="email" required></label>
-    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="wl-website" tabindex="-1" autocomplete="off"></label></div>
-    <p class="error" id="wl-error" hidden></p>
-    <div><button class="btn" type="submit" id="wl-btn">Join the waitlist</button></div>
-  </form>
-  <div class="notice" id="wl-done" hidden style="margin-top:24px">You're on the list. I'll email you as soon as the doors open. In the meantime, if you haven't taken it yet, <a href="/quiz/">the free quiz</a> shows you which meaning you make most often.</div>
+  <p class="small" style="margin-top:24px">This is education and personal experience, not therapy.</p>
 </main>
 <footer>© 2026 Suman Smith</footer>
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  // /waitlist/?for=program joins the Program waitlist; anything else is Lift the Rope in 7 Days.
-  var LIST=/[?&]for=program\b/.test(location.search)?"program":"waitlist";
-  $("wl").addEventListener("submit", function(e){
-    e.preventDefault();
-    var email=$("wl-email").value.trim(), err=$("wl-error"), btn=$("wl-btn");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Please enter a valid email address."; err.hidden=false; return; }
-    err.hidden=true; btn.disabled=true; btn.textContent="Adding you…";
-    fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({email:email,name:$("wl-name").value.trim(),website:$("wl-website").value,list:LIST})})
-      .then(function(r){return r.ok;}).catch(function(){return false;})
-      .then(function(ok){
-        if(ok){ $("wl").hidden=true; $("wl-done").hidden=false; }
-        else { btn.disabled=false; btn.textContent="Join the waitlist"; err.textContent="That didn't go through. Please try again in a minute."; err.hidden=false; }
-      });
-  });
-})();
-</script>
 </body>
 </html>

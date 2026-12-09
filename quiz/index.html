@@ -330,22 +330,13 @@
     html += '<section class="block"><p class="label">What to read</p><p>'+esc(r.read)+'</p>'+KATE+'</section>';
     html += '<section class="block"><p class="label">Your next step</p><div class="next">';
     html += '<div class="card"><h3>Your worksheet</h3><p style="margin:0">'+(emailOk ? 'Your free Lift the Velvet Rope worksheet is on its way to your inbox. ' : '')+'Try it once this week, the next time '+esc(r.moment)+'.</p><a class="btn" href="'+WORKSHEET+'" download>Download the worksheet</a></div>';
-    html += '<div class="card"><h3>Practise it for 7 days</h3><p style="margin:0">Want to practise this one real moment a day for a week? Lift the Rope in 7 Days is coming soon.</p><button class="btn dark" id="waitlist-btn" type="button">Join the waitlist</button><p class="small" id="waitlist-msg" style="margin:0" hidden></p></div>';
+    html += '<div class="card"><h3>Practise it for 7 days</h3><p style="margin:0">Want to practise this one real moment a day for a week? Lift the Rope in 7 Days is about 15 short lessons over seven days, plus a workbook. $47.</p><a class="btn dark" href="/7days">Start the 7 days</a></div>';
     html += '<div class="card"><h3>Read the whole story</h3><p style="margin:0">It’s all in <em>Stop Cock-Blocking Your Dating Life</em>. I married at 54. It isn’t too late.</p><a class="btn ghost" href="'+BOOK+'" target="_blank" rel="noopener">Get the book</a></div>';
     html += '</div></section>';
     html += '<p class="closing">Nothing is wrong with you. You’re just very good at staying safe.</p>';
     $("screen-result").innerHTML = html;
     show("result");
 
-    $("waitlist-btn").addEventListener("click", function(){
-      var btn=this, msg=$("waitlist-msg");
-      btn.disabled=true; btn.textContent="Adding you…";
-      post({email:person.email, name:person.name, list:"waitlist"}).then(function(ok){
-        msg.hidden=false;
-        if (ok){ btn.textContent="You’re on the list"; msg.textContent="You’ll hear first when it opens."; }
-        else { btn.disabled=false; btn.textContent="Join the waitlist"; msg.textContent="That didn’t go through. Please try again in a minute."; }
-      });
-    });
   }
 
   function post(body){
